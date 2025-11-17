@@ -1,0 +1,136 @@
+<!-- FINAL CLEAN VERSION WITHOUT DOODLE PETS -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Garima 💗</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #ffe6f2;
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .page {
+        display: none;
+        height: 100vh;
+        width: 100vw;
+        padding-top: 10vh;
+    }
+
+    h1 {
+        color: #ff2366;
+        font-size: clamp(1.7rem, 5vw, 3rem);
+        padding: 0 5vw;
+    }
+
+    p {
+        color: #ff4d88;
+        font-size: clamp(1.1rem, 4vw, 1.8rem);
+        padding: 0 6vw;
+    }
+
+    #heartBtn {
+        font-size: clamp(4rem, 20vw, 7rem);
+        cursor: pointer;
+        margin-top: 5vh;
+        animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    .btn {
+        background: #ff4d88;
+        border: none;
+        padding: clamp(10px, 3vw, 18px) clamp(20px, 6vw, 35px);
+        font-size: clamp(1.3rem, 4vw, 2rem);
+        color: white;
+        border-radius: 18px;
+        cursor: pointer;
+        margin-top: 4vh;
+    }
+
+    #noBtn { background: #333; }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page" style="display:block;">
+    <h1>Garima, I have something special for you… 💗<br>Click the heart</h1>
+    <div id="heartBtn">❤️</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <h1>Garima… you mean a lot to me 💞</h1>
+    <p>You make everything brighter.</p>
+    <p>Your presence feels comforting and peaceful.</p>
+    <p>You’re cute, sweet, funny… honestly perfect.</p>
+    <p>And I realized something… I like you a lot 💖</p>
+
+    <button class="btn" id="nextToFinal">Next 💌</button>
+</div>
+
+<!-- PAGE 3 FINAL PROPOSAL -->
+<div id="page3" class="page">
+    <h1>Garima… Will you be mine? 💖</h1>
+
+    <button class="btn" id="yesBtn">YES 💗</button>
+    <button class="btn" id="noBtn">NO 💔</button>
+</div>
+
+<script>
+function show(page){
+    document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+    document.getElementById(page).style.display='block';
+}
+
+document.getElementById("heartBtn").onclick = ()=> show("page2");
+document.getElementById("nextToFinal").onclick = ()=> show("page3");
+
+// YES → hearts explosion
+
+document.getElementById("yesBtn").onclick = ()=>{
+    for (let i=0;i<60;i++){
+        const h=document.createElement('div');
+        h.innerHTML="💗";
+        h.style.position="fixed";
+        h.style.left=Math.random()*window.innerWidth+"px";
+        h.style.top=Math.random()*window.innerHeight+"px";
+        h.style.fontSize="clamp(1.5rem,6vw,3rem)";
+        h.style.opacity=1;
+        h.style.transition="2s";
+        document.body.appendChild(h);
+
+        setTimeout(()=>{h.style.transform="translateY(-120px)";h.style.opacity=0;},30);
+        setTimeout(()=>h.remove(),2000);
+    }
+
+    alert("She said YES! 💗💗💗");
+};
+
+// NO → prank page
+
+document.getElementById("noBtn").onclick = ()=>{
+    document.body.innerHTML = `
+        <div class='page' style='display:flex;flex-direction:column;align-items:center;padding-top:20vh;'>
+            <h1 style='font-size:clamp(2rem,8vw,4rem);color:#ff2366;'>It was a prank 😈🤣</h1>
+            <h2 style='font-size:clamp(1.4rem,5vw,2.5rem);color:#ff4d88;'>You are fooled 💔😂</h2>
+        </div>
+    `;
+};
+</script>
+
+</body>
+</html>
